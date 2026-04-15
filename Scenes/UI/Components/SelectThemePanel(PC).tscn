@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjal83brpmp3l"]
+
+[ext_resource type="PackedScene" uid="uid://cnxvq0qig1t44" path="res://Scenes/UI/Components/ThemeSelectorButton.tscn" id="1_7cdwb"]
+
+[sub_resource type="Theme" id="Theme_nbiff"]
+
+[node name="ScrollContainer" type="ScrollContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -130.595
+offset_right = 512.0
+offset_bottom = 249.405
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_nbiff")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="PanelContainer3" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="PanelContainer" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+localTheme = 2
+
+[node name="PanelContainer2" parent="VBoxContainer/HBoxContainer" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="PanelContainer4" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="PanelContainer5" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="PanelContainer6" parent="VBoxContainer/HBoxContainer2" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="PanelContainer7" parent="VBoxContainer/HBoxContainer3" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="PanelContainer7" parent="VBoxContainer/HBoxContainer4" instance=ExtResource("1_7cdwb")]
+custom_minimum_size = Vector2(330, 100)
+layout_mode = 2

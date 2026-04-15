@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://l57dwbgxpqte"]
+
+[ext_resource type="Theme" uid="uid://cr3ohw1pufhnq" path="res://Assets/Props/XLargeButtonTheme.tres" id="1_jkhnx"]
+[ext_resource type="Script" path="res://Scripts/UI/SelectDifficultyButton.gd" id="1_limig"]
+
+[node name="SelectDifficultyButton" type="Button"]
+offset_right = 400.0
+offset_bottom = 100.0
+theme = ExtResource("1_jkhnx")
+theme_override_font_sizes/font_size = 20
+text = "Hard Difficulty"
+script = ExtResource("1_limig")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

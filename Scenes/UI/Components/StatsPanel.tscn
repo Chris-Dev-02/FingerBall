@@ -1,0 +1,102 @@
+[gd_scene load_steps=3 format=3 uid="uid://nq5s7iio8nt5"]
+
+[ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="1_x4hhr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r4ipt"]
+
+[node name="VBoxContainer" type="VBoxContainer"]
+offset_right = 88.0
+offset_bottom = 56.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r4ipt")
+
+[node name="TimeCounterContainer" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+
+[node name="TimeCounter" type="Label" parent="HBoxContainer/TimeCounterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "Time: "
+
+[node name="TimeCounterVar" type="Label" parent="HBoxContainer/TimeCounterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "0000
+"
+
+[node name="VSeparator4" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r4ipt")
+
+[node name="BallCounterContainer" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="BallCounter" type="Label" parent="HBoxContainer/BallCounterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "Balls: "
+
+[node name="BallCounterVar" type="Label" parent="HBoxContainer/BallCounterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "0000"
+
+[node name="VSeparator5" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r4ipt")
+
+[node name="PointsCounterContainer" type="HBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="PointsCounter" type="Label" parent="HBoxContainer/PointsCounterContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "Points: "
+
+[node name="PointsCounterVar" type="Label" parent="HBoxContainer/PointsCounterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "0000"
+
+[node name="VSeparator6" type="VSeparator" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_r4ipt")
+
+[node name="DifficultyContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Difficulty" type="Label" parent="DifficultyContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "Difficulty: "
+
+[node name="DifficultyVar" type="Label" parent="DifficultyContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_x4hhr")
+theme_override_font_sizes/font_size = 30
+text = "Like a kick on balls"

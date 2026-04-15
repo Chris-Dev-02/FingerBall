@@ -1,0 +1,94 @@
+[gd_scene load_steps=3 format=3 uid="uid://xc0el0rxlmcm"]
+
+[ext_resource type="Script" path="res://Scripts/Prefabs/parallax.gd" id="1_ntxd2"]
+[ext_resource type="Texture2D" uid="uid://b3ojdoylxijan" path="res://Assets/Sprites/BallThemes_4.png" id="2_nt6o0"]
+
+[node name="CloudsParallax" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = 100
+script = ExtResource("1_ntxd2")
+speed = 70
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(290, 230)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 15
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(828, 532)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 12
+
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(1257, 363)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 9
+
+[node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(619, 1163)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 12
+
+[node name="Parallax" type="ParallaxBackground" parent="."]
+layer = 100
+script = ExtResource("1_ntxd2")
+speed = 120
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Parallax"]
+motion_mirroring = Vector2(1280, 0)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(441, 210)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 12
+
+[node name="Sprite2D3" type="Sprite2D" parent="Parallax/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(316, 646)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 9
+
+[node name="Sprite2D4" type="Sprite2D" parent="Parallax/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(183, 1107)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 9
+
+[node name="Sprite2D5" type="Sprite2D" parent="Parallax/ParallaxLayer"]
+modulate = Color(1, 1, 1, 0.682353)
+position = Vector2(901, 438)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_nt6o0")
+hframes = 3
+vframes = 12
+frame = 15

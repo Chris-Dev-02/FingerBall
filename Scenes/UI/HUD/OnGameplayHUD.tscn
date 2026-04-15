@@ -1,0 +1,268 @@
+[gd_scene load_steps=12 format=3 uid="uid://c8vqgvvqjiv4c"]
+
+[ext_resource type="Script" path="res://Scripts/UI/OnGameplayHUDController.gd" id="1_rd2hy"]
+[ext_resource type="PackedScene" uid="uid://nq5s7iio8nt5" path="res://Scenes/UI/Components/StatsPanel.tscn" id="2_y703c"]
+[ext_resource type="Script" path="res://Scripts/UI/StatsContainer.gd" id="3_crgo5"]
+[ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="4_a7ftc"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="5_xk1cq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fxuhm"]
+
+[sub_resource type="Animation" id="Animation_f5lhb"]
+resource_name = "IntroduceLevel"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IntroduceGame/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["3", "2", "1", "Play!!!", ""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("IntroduceGame:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_omh0b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IntroduceGame/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["1"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("IntroduceGame:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOver:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Game:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hsrg8"]
+resource_name = "game_over_fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameOver:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Game:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vna70"]
+resource_name = "game_over_fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameOver:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wgxia"]
+_data = {
+"IntroduceLevel": SubResource("Animation_f5lhb"),
+"RESET": SubResource("Animation_omh0b"),
+"game_over_fade_in": SubResource("Animation_hsrg8"),
+"game_over_fade_out": SubResource("Animation_vna70")
+}
+
+[node name="OnGameplayHUD" type="CanvasLayer"]
+script = ExtResource("1_rd2hy")
+
+[node name="Game" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" parent="Game" instance=ExtResource("2_y703c")]
+visible = false
+layout_mode = 0
+script = ExtResource("3_crgo5")
+
+[node name="GameOver" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver"]
+custom_minimum_size = Vector2(6.565, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -337.0
+offset_top = -252.0
+offset_right = 337.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="GameOver/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_a7ftc")
+theme_override_font_sizes/font_size = 80
+text = "YOU LOOSE!!!
+"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="GameOver/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_fxuhm")
+
+[node name="VBoxContainer" parent="GameOver/VBoxContainer" instance=ExtResource("2_y703c")]
+layout_mode = 2
+script = ExtResource("3_crgo5")
+
+[node name="DifficultyContainer" parent="GameOver/VBoxContainer/VBoxContainer" index="1"]
+size_flags_horizontal = 4
+
+[node name="HSeparator2" type="HSeparator" parent="GameOver/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_fxuhm")
+
+[node name="PlayAgainButton" type="Button" parent="GameOver/VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_xk1cq")
+theme_override_fonts/font = ExtResource("4_a7ftc")
+theme_override_font_sizes/font_size = 30
+text = "Play Again"
+
+[node name="HSeparator3" type="HSeparator" parent="GameOver/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_fxuhm")
+
+[node name="ReturnMainMenuButton" type="Button" parent="GameOver/VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_xk1cq")
+theme_override_fonts/font = ExtResource("4_a7ftc")
+theme_override_font_sizes/font_size = 30
+text = "Main menu
+"
+
+[node name="IntroduceGame" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="IntroduceGame"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_a7ftc")
+theme_override_font_sizes/font_size = 90
+text = "3"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+reset_on_save = false
+libraries = {
+"": SubResource("AnimationLibrary_wgxia")
+}
+
+[connection signal="pressed" from="GameOver/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="GameOver/VBoxContainer/ReturnMainMenuButton" to="." method="_on_return_main_menu_button_pressed"]
+
+[editable path="GameOver/VBoxContainer/VBoxContainer"]

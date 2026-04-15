@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3 uid="uid://bn3by7oe0q0xd"]
+
+[ext_resource type="PackedScene" uid="uid://c8vqgvvqjiv4c" path="res://Scenes/UI/HUD/OnGameplayHUD.tscn" id="1_up4cu"]
+[ext_resource type="PackedScene" uid="uid://c8fasyx5nxn0u" path="res://Scenes/Prefabs/Utilities/LevelTimeCounter.tscn" id="2_h04it"]
+[ext_resource type="PackedScene" uid="uid://2gtue5mvp1f6" path="res://Scenes/Prefabs/Fields/Field.scn" id="3_esvc4"]
+[ext_resource type="PackedScene" uid="uid://dcktyqydeaj3q" path="res://Scenes/Prefabs/Enemies/Turret.tscn" id="4_trllx"]
+[ext_resource type="PackedScene" uid="uid://b3mayxy2g7rib" path="res://Scenes/Prefabs/Coins/CoinManager.tscn" id="5_wuk63"]
+[ext_resource type="PackedScene" uid="uid://bkbi6718nhdur" path="res://Scenes/Prefabs/Walls/WallContainer.tscn" id="6_mpg2f"]
+[ext_resource type="PackedScene" uid="uid://wthinop7ilov" path="res://Scenes/Prefabs/BlackHoles/HolesContainer(PC).tscn" id="7_c2jar"]
+[ext_resource type="PackedScene" uid="uid://br5wu474do8af" path="res://Scenes/Prefabs/Player/Player.tscn" id="8_npot4"]
+
+[node name="Node" type="Node"]
+
+[node name="OnGameplayHUD" parent="." instance=ExtResource("1_up4cu")]
+
+[node name="LevelTimeCounter" parent="." instance=ExtResource("2_h04it")]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="Node2D"]
+offset = Vector2(360, 640)
+
+[node name="Node2D" parent="Node2D" instance=ExtResource("3_esvc4")]
+
+[node name="Turret2" parent="Node2D" instance=ExtResource("4_trllx")]
+position = Vector2(360, 50)
+rotation = 1.5708
+
+[node name="CoinController" parent="Node2D" instance=ExtResource("5_wuk63")]
+leftMarginX = 10
+rightMarginX = 710
+leftMarginY = 120
+rightMarginY = 1260
+
+[node name="FrameField" parent="Node2D" instance=ExtResource("6_mpg2f")]
+position = Vector2(360, 640)
+rotation = 1.5708
+
+[node name="HolesContainer" parent="Node2D" instance=ExtResource("7_c2jar")]
+position = Vector2(360, 640)
+rotation = 1.5708
+
+[node name="BallPlayer" parent="Node2D" instance=ExtResource("8_npot4")]
+position = Vector2(360, 571)
+
+[node name="Line2D" parent="Node2D/BallPlayer" index="5"]
+points = PackedVector2Array(0, 0, 14, 1)
+
+[editable path="Node2D/BallPlayer"]

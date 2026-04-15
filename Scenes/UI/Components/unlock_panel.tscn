@@ -1,0 +1,248 @@
+[gd_scene load_steps=4 format=3 uid="uid://wdb7hm6qxenc"]
+
+[ext_resource type="Script" path="res://Scripts/UI/unlock_panel.gd" id="1_tps2o"]
+[ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="2_84cw2"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="3_s0knb"]
+
+[node name="UnlockPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -880.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tps2o")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(0, 0, 0, 0.670588)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainUnlockPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = 52.0
+offset_right = -61.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MainUnlockPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+theme_override_font_sizes/font_size = 25
+text = "Do you wanto to unlock the skin
+for {amount} coins?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainUnlockPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = 30.0
+offset_right = 175.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AcceptUnlockButton" type="Button" parent="MainUnlockPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_s0knb")
+
+[node name="Label" type="Label" parent="MainUnlockPanel/HBoxContainer/AcceptUnlockButton"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DenyUnlockButton" type="Button" parent="MainUnlockPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_s0knb")
+
+[node name="Label" type="Label" parent="MainUnlockPanel/HBoxContainer/DenyUnlockButton"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+text = "No
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockErrorPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = 52.0
+offset_right = -61.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UnlockErrorPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+theme_override_font_sizes/font_size = 25
+text = "Sorry, but you don't have enough
+ coins to buy this sking"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseErrorButton" type="Button" parent="UnlockErrorPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = 30.0
+offset_right = 87.5
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_s0knb")
+
+[node name="Label" type="Label" parent="UnlockErrorPanel/CloseErrorButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -25.0
+offset_right = 60.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+text = "Close
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockSuccessfulPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = 52.0
+offset_right = -61.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UnlockSuccessfulPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_84cw2")
+theme_override_font_sizes/font_size = 25
+text = "The process was successful.
+You've unlocked a new skin!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseSuccessfullButton" type="Button" parent="UnlockSuccessfulPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.5
+offset_top = 30.0
+offset_right = 87.5
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Close"
+
+[node name="Label" type="Label" parent="UnlockSuccessfulPanel/CloseSuccessfullButton"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_84cw2")
+
+[connection signal="pressed" from="MainUnlockPanel/HBoxContainer/AcceptUnlockButton" to="." method="_on_button_accept_unlock_pressed"]
+[connection signal="pressed" from="MainUnlockPanel/HBoxContainer/DenyUnlockButton" to="." method="_on_button_close_pressed"]
+[connection signal="pressed" from="UnlockErrorPanel/CloseErrorButton" to="." method="_on_button_close_pressed"]
+[connection signal="pressed" from="UnlockSuccessfulPanel/CloseSuccessfullButton" to="." method="_on_button_close_pressed"]

@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://bn3by7oe0q0xd"]
+
+[ext_resource type="PackedScene" uid="uid://c8vqgvvqjiv4c" path="res://Scenes/UI/OnGameplayHUD.tscn" id="1_2x52d"]
+[ext_resource type="PackedScene" uid="uid://br5wu474do8af" path="res://Scenes/Prefabs/Player.tscn" id="1_qfxvw"]
+[ext_resource type="PackedScene" uid="uid://c8fasyx5nxn0u" path="res://Scenes/Prefabs/LevelTimeCounter.tscn" id="2_b6tbf"]
+[ext_resource type="PackedScene" uid="uid://dcktyqydeaj3q" path="res://Scenes/Prefabs/Turret.tscn" id="4_xuy08"]
+[ext_resource type="PackedScene" uid="uid://b3mayxy2g7rib" path="res://Scenes/Prefabs/CoinManager.tscn" id="7_hdfr7"]
+[ext_resource type="PackedScene" uid="uid://bkbi6718nhdur" path="res://Scenes/Prefabs/FrameField(PC).tscn" id="8_8jisw"]
+[ext_resource type="PackedScene" uid="uid://wthinop7ilov" path="res://Scenes/Prefabs/HolesContainer(PC).tscn" id="9_o8x6s"]
+
+[node name="Node" type="Node"]
+
+[node name="OnGameplayHUD" parent="." instance=ExtResource("1_2x52d")]
+
+[node name="LevelTimeCounter" parent="." instance=ExtResource("2_b6tbf")]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="Node2D"]
+offset = Vector2(360, 640)
+
+[node name="BallPlayer" parent="Node2D" instance=ExtResource("1_qfxvw")]
+position = Vector2(360, 571)
+
+[node name="Turret" parent="Node2D" instance=ExtResource("4_xuy08")]
+position = Vector2(360, 50)
+rotation = 1.5708
+
+[node name="CoinController" parent="Node2D" instance=ExtResource("7_hdfr7")]
+leftMarginX = 10
+rightMarginX = 710
+leftMarginY = 120
+rightMarginY = 1260
+
+[node name="FrameField" parent="Node2D" instance=ExtResource("8_8jisw")]
+position = Vector2(360, 640)
+rotation = 1.5708
+
+[node name="HolesContainer" parent="Node2D" instance=ExtResource("9_o8x6s")]
+position = Vector2(360, 640)
+rotation = 1.5708

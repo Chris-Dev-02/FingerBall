@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ylrok5yxs7e7"]
+
+[ext_resource type="Texture2D" uid="uid://dpn6o4o6sbein" path="res://Assets/Sprites/Cube.png" id="1_e4ejc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gond1"]
+size = Vector2(15, 15)
+
+[node name="Wall" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_e4ejc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gond1")

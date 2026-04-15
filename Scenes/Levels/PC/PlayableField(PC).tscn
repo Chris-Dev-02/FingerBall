@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3 uid="uid://s2yjaoh6nf3c"]
+
+[ext_resource type="PackedScene" uid="uid://c8vqgvvqjiv4c" path="res://Scenes/UI/HUD/OnGameplayHUD.tscn" id="1_3dtxg"]
+[ext_resource type="PackedScene" uid="uid://c8fasyx5nxn0u" path="res://Scenes/Prefabs/Utilities/LevelTimeCounter.tscn" id="2_1e6yv"]
+[ext_resource type="PackedScene" uid="uid://br5wu474do8af" path="res://Scenes/Prefabs/Player/Player.tscn" id="3_q8w0n"]
+[ext_resource type="PackedScene" uid="uid://2gtue5mvp1f6" path="res://Scenes/Prefabs/Fields/Field.scn" id="3_qy6eq"]
+[ext_resource type="PackedScene" uid="uid://b3mayxy2g7rib" path="res://Scenes/Prefabs/Coins/CoinManager.tscn" id="4_dr8n8"]
+[ext_resource type="PackedScene" uid="uid://dcktyqydeaj3q" path="res://Scenes/Prefabs/Enemies/Turret.tscn" id="5_ulky2"]
+[ext_resource type="PackedScene" uid="uid://bkbi6718nhdur" path="res://Scenes/Prefabs/Walls/WallContainer.tscn" id="6_75uqc"]
+[ext_resource type="PackedScene" uid="uid://wthinop7ilov" path="res://Scenes/Prefabs/BlackHoles/HolesContainer(PC).tscn" id="7_67yco"]
+
+[node name="Node" type="Node"]
+
+[node name="OnGameplayHUD" parent="." instance=ExtResource("1_3dtxg")]
+
+[node name="LevelTimeCounter" parent="." instance=ExtResource("2_1e6yv")]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="Node2D"]
+offset = Vector2(640, 360)
+
+[node name="Node2D" parent="Node2D" instance=ExtResource("3_qy6eq")]
+position = Vector2(640, 360)
+rotation = 4.71239
+
+[node name="CoinController" parent="Node2D" instance=ExtResource("4_dr8n8")]
+leftMarginX = 10
+rightMarginX = 1270
+leftMarginY = 10
+rightMarginY = 710
+
+[node name="Turret" parent="Node2D" instance=ExtResource("5_ulky2")]
+position = Vector2(50, 360)
+
+[node name="Turret2" parent="Node2D" instance=ExtResource("5_ulky2")]
+position = Vector2(1230, 360)
+rotation = -3.14159
+
+[node name="FrameField" parent="Node2D" instance=ExtResource("6_75uqc")]
+
+[node name="HolesContainer" parent="Node2D" instance=ExtResource("7_67yco")]
+
+[node name="BallPlayer" parent="Node2D" instance=ExtResource("3_q8w0n")]
+position = Vector2(549, 358)

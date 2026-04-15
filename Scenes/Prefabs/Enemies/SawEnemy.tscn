@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://h84cgfisy0bq"]
+
+[ext_resource type="Script" path="res://Scripts/Prefabs/SawEnemyController.gd" id="1_huojh"]
+[ext_resource type="Texture2D" uid="uid://cypocgk0f66kp" path="res://Assets/Sprites/Triangule.png" id="2_0x1fa"]
+[ext_resource type="PackedScene" uid="uid://ceuk5iyu3avh8" path="res://Scenes/Prefabs/Player/Trail.tscn" id="3_h6t62"]
+[ext_resource type="Texture2D" uid="uid://c3tu2wsvqb4u" path="res://Assets/Sprites/BallThemes_Modified.png" id="3_klae8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cwg0i"]
+radius = 9.0
+
+[node name="SawEnemy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_huojh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 4)
+texture = ExtResource("2_0x1fa")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+scale = Vector2(0.037, 0.037)
+texture = ExtResource("3_klae8")
+hframes = 12
+vframes = 12
+frame = 24
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cwg0i")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+
+[node name="Line2D" parent="." instance=ExtResource("3_h6t62")]
+width = 26.0
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

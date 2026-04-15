@@ -1,0 +1,204 @@
+[gd_scene load_steps=16 format=3 uid="uid://cnxvq0qig1t44"]
+
+[ext_resource type="Script" path="res://Scripts/UI/ThemeSelector.gd" id="1_a6vru"]
+[ext_resource type="Texture2D" uid="uid://x0jn1x15syh7" path="res://Assets/Sprites/UIFingerBall.png" id="2_gifi7"]
+[ext_resource type="Theme" uid="uid://mvtmkhnr4mfy" path="res://default_3.tres" id="3_o8kik"]
+[ext_resource type="Texture2D" uid="uid://b3ojdoylxijan" path="res://Assets/Sprites/BallThemes_4.png" id="4_jkrb0"]
+[ext_resource type="Script" path="res://Scripts/UI/ThemeTextureManager.gd" id="4_khngj"]
+[ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="5_rg47w"]
+[ext_resource type="Theme" uid="uid://decrswrpwiff2" path="res://Assets/Props/XXLargeButtonTheme.tres" id="6_56mgg"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="8_ghixd"]
+[ext_resource type="Texture2D" uid="uid://c3tu2wsvqb4u" path="res://Assets/Sprites/BallThemes_Modified.png" id="9_5arko"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtu1h"]
+atlas = ExtResource("2_gifi7")
+region = Rect2(4500, 0, 3000, 750)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vugo7"]
+atlas = ExtResource("9_5arko")
+region = Rect2(0, 0, 755, 755)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23ekp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m151h"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmaum"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmqpx"]
+atlas = ExtResource("9_5arko")
+region = Rect2(773, 1523, 704, 704)
+
+[node name="ThemeSelector" type="Control" groups=["ThemeSelectors"]]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 130.0
+script = ExtResource("1_a6vru")
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 0.172549)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_jtu1h")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_o8kik")
+
+[node name="MainButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_ghixd")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ThemeTexture" type="TextureRect" parent="MainButton/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vugo7")
+expand_mode = 2
+script = ExtResource("4_khngj")
+
+[node name="Control" type="Control" parent="MainButton/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MainButton/HBoxContainer/Control"]
+position = Vector2(21, 22.5)
+scale = Vector2(0.0741722, 0.0754967)
+texture = ExtResource("4_jkrb0")
+hframes = 12
+vframes = 12
+
+[node name="VSeparator" type="VSeparator" parent="MainButton/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_23ekp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainButton/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator" type="HSeparator" parent="MainButton/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_m151h")
+
+[node name="LabelTitle" type="Label" parent="MainButton/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("5_rg47w")
+theme_override_font_sizes/font_size = 15
+text = "Footbal Soccer theme"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="MainButton/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_m151h")
+
+[node name="Control" type="Control" parent="MainButton/HBoxContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="UnlockButton" type="Button" parent="MainButton/HBoxContainer/VBoxContainer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_56mgg")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_rg47w")
+theme_override_font_sizes/font_size = 15
+text = "Unlock"
+
+[node name="SelectThemeButton" type="Button" parent="MainButton/HBoxContainer/VBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_ghixd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_rg47w")
+theme_override_font_sizes/font_size = 15
+text = "Select"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainButton/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator" type="VSeparator" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_cmaum")
+
+[node name="VSeparator2" type="VSeparator" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_cmaum")
+
+[node name="Label" type="Label" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("5_rg47w")
+text = "Price: $0000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+texture = SubResource("AtlasTexture_xmqpx")
+expand_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_cmaum")
+
+[node name="HSeparator3" type="HSeparator" parent="MainButton/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/separator = SubResource("StyleBoxTexture_m151h")
+
+[connection signal="pressed" from="MainButton" to="." method="_on_main_button_pressed"]
+[connection signal="pressed" from="MainButton/HBoxContainer/VBoxContainer/Control/UnlockButton" to="." method="_on_unlock_button_pressed"]
+[connection signal="pressed" from="MainButton/HBoxContainer/VBoxContainer/Control/SelectThemeButton" to="." method="_on_select_theme_button_pressed"]

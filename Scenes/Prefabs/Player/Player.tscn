@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3 uid="uid://br5wu474do8af"]
+
+[ext_resource type="Script" path="res://Scripts/Prefabs/Player/PlayerInputController.gd" id="1_cwn27"]
+[ext_resource type="Texture2D" uid="uid://c3tu2wsvqb4u" path="res://Assets/Sprites/BallThemes_Modified.png" id="2_eh0mj"]
+[ext_resource type="Texture2D" uid="uid://2ijblge4jsrj" path="res://Assets/Sprites/Ball.png" id="2_i4fdi"]
+[ext_resource type="Script" path="res://Scripts/Prefabs/ThemeSpriteSelector.gd" id="3_21ikk"]
+[ext_resource type="Script" path="res://Scripts/Prefabs/Player/PlayerCollisionAreaController.gd" id="3_l3bgh"]
+[ext_resource type="PackedScene" uid="uid://ceuk5iyu3avh8" path="res://Scenes/Prefabs/Player/Trail.tscn" id="4_kblji"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ub7fh"]
+radius = 80.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_724bd"]
+radius = 13.0
+
+[node name="Player" type="Node2D" groups=["player"]]
+script = ExtResource("1_cwn27")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.037, 0.037)
+texture = ExtResource("2_eh0mj")
+hframes = 12
+vframes = 12
+script = ExtResource("3_21ikk")
+
+[node name="Body" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_i4fdi")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+shape = SubResource("CircleShape2D_ub7fh")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 3
+script = ExtResource("3_l3bgh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_724bd")
+
+[node name="Line2D" parent="." instance=ExtResource("4_kblji")]
+width = 26.0
+
+[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
+[connection signal="released" from="TouchScreenButton" to="." method="_on_touch_screen_button_released"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

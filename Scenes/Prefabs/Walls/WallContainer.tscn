@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkbi6718nhdur"]
+
+[ext_resource type="PackedScene" uid="uid://ylrok5yxs7e7" path="res://Scenes/Prefabs/Walls/Wall.tscn" id="1_sqgll"]
+
+[node name="FrameField" type="Node2D"]
+position = Vector2(640, 360)
+
+[node name="LeftWall" parent="." instance=ExtResource("1_sqgll")]
+position = Vector2(-650, 0)
+scale = Vector2(1, 50)
+
+[node name="RightWall" parent="." instance=ExtResource("1_sqgll")]
+position = Vector2(650, 0)
+scale = Vector2(1, 50)
+
+[node name="TopWall" parent="." instance=ExtResource("1_sqgll")]
+position = Vector2(0, -370)
+scale = Vector2(90, 1)
+
+[node name="ButtomWall" parent="." instance=ExtResource("1_sqgll")]
+position = Vector2(0, 370)
+scale = Vector2(90, 1)

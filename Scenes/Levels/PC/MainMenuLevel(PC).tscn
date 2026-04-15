@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://btvplioe5hkwd"]
+
+[ext_resource type="PackedScene" uid="uid://cd0xmjbjr4x6k" path="res://Scenes/UI/HUD/OnMainMenuHUD.tscn" id="1_tj24v"]
+[ext_resource type="PackedScene" uid="uid://h5i3a4cjaxgx" path="res://Scenes/UI/Components/SelectDifficultyPanel(PC).tscn" id="2_4vc12"]
+[ext_resource type="PackedScene" uid="uid://bjal83brpmp3l" path="res://Scenes/UI/Components/SelectThemePanel(PC).tscn" id="3_qabp5"]
+[ext_resource type="Texture2D" uid="uid://dffnrmhragwe6" path="res://Assets/Sprites/FieldTheme___.png" id="4_o6akq"]
+[ext_resource type="Script" path="res://Scripts/Prefabs/ThemeSpriteSelector.gd" id="5_n1ma5"]
+[ext_resource type="PackedScene" uid="uid://bkbi6718nhdur" path="res://Scenes/Prefabs/Walls/WallContainer.tscn" id="6_gylyj"]
+
+[node name="MainMenuLevel" type="Node"]
+
+[node name="OnMainMenuHUD" parent="." instance=ExtResource("1_tj24v")]
+
+[node name="VBoxContainer" parent="OnMainMenuHUD/SelectDifficulty" index="1" instance=ExtResource("2_4vc12")]
+layout_mode = 1
+
+[node name="ScrollContainer" parent="OnMainMenuHUD/SelectTheme" index="1" instance=ExtResource("3_qabp5")]
+layout_mode = 1
+offset_left = -506.0
+offset_top = -190.0
+offset_right = 506.0
+offset_bottom = 190.0
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="FieldTheme2" type="Sprite2D" parent="Node2D"]
+z_index = -2
+position = Vector2(640, 360)
+rotation = 4.71239
+scale = Vector2(0.96, 1.02)
+texture = ExtResource("4_o6akq")
+hframes = 8
+vframes = 2
+script = ExtResource("5_n1ma5")
+
+[node name="FieldTheme" type="Sprite2D" parent="Node2D"]
+visible = false
+z_index = -2
+position = Vector2(360, 640)
+scale = Vector2(0.96, 1.02)
+texture = ExtResource("4_o6akq")
+hframes = 8
+vframes = 2
+
+[node name="FrameField" parent="Node2D" instance=ExtResource("6_gylyj")]
+
+[editable path="OnMainMenuHUD"]
+[editable path="OnMainMenuHUD/MainMenu"]
+[editable path="OnMainMenuHUD/SelectDifficulty"]
+[editable path="OnMainMenuHUD/SelectDifficulty/VBoxContainer"]
+[editable path="OnMainMenuHUD/SelectTheme"]
+[editable path="OnMainMenuHUD/Credits"]

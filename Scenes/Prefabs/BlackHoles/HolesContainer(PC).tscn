@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://wthinop7ilov"]
+
+[ext_resource type="Script" path="res://Scripts/Prefabs/HolesContainer.gd" id="1_4rqtb"]
+[ext_resource type="PackedScene" uid="uid://blh3tweo8dbfa" path="res://Scenes/Prefabs/BlackHoles/Hole.tscn" id="2_5c2yg"]
+
+[node name="HolesContainer" type="Node2D"]
+position = Vector2(640, 360)
+script = ExtResource("1_4rqtb")
+
+[node name="Hole" parent="." instance=ExtResource("2_5c2yg")]
+position = Vector2(-610, -330)
+
+[node name="Hole2" parent="." instance=ExtResource("2_5c2yg")]
+position = Vector2(610, -330)
+
+[node name="Hole3" parent="." instance=ExtResource("2_5c2yg")]
+position = Vector2(-610, 330)
+
+[node name="Hole4" parent="." instance=ExtResource("2_5c2yg")]
+position = Vector2(610, 330)

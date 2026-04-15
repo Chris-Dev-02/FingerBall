@@ -1,0 +1,82 @@
+[gd_scene load_steps=5 format=3 uid="uid://t1utshweprp6"]
+
+[ext_resource type="PackedScene" uid="uid://dpkmw1v4hohsh" path="res://Scenes/UI/Components/GoBackToAnotherMenuButton.tscn" id="1_gb50e"]
+[ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="1_wcu7r"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="3_e7r30"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o4cxy"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -316.0
+offset_top = -349.0
+offset_right = 317.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wcu7r")
+theme_override_font_sizes/font_size = 80
+text = "FINGER BALL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o4cxy")
+
+[node name="GoBackButton" parent="VBoxContainer" instance=ExtResource("1_gb50e")]
+clip_contents = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_e7r30")
+theme_override_fonts/font = ExtResource("1_wcu7r")
+text = "Play Game"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o4cxy")
+
+[node name="GoBackButton2" parent="VBoxContainer" instance=ExtResource("1_gb50e")]
+clip_contents = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_e7r30")
+theme_override_fonts/font = ExtResource("1_wcu7r")
+text = "Select theme"
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_o4cxy")
+
+[node name="GoBackButton3" parent="VBoxContainer" instance=ExtResource("1_gb50e")]
+clip_contents = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_e7r30")
+theme_override_fonts/font = ExtResource("1_wcu7r")
+text = "Credits"
