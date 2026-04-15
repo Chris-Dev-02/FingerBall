@@ -1,0 +1,2 @@
+class_name TurretCollision
+extends Area2D
