@@ -1,9 +1,14 @@
-[gd_scene load_steps=10 format=3 uid="uid://cd0xmjbjr4x6k"]
+[gd_scene load_steps=12 format=3 uid="uid://cd0xmjbjr4x6k"]
 
 [ext_resource type="Script" path="res://Scripts/UI/OnMainMenuHUD.gd" id="1_tuba0"]
 [ext_resource type="PackedScene" uid="uid://t1utshweprp6" path="res://Scenes/UI/Components/MainMenu.tscn" id="2_3kj10"]
 [ext_resource type="PackedScene" uid="uid://dba147avdvyqs" path="res://Scenes/UI/Components/GenericSecondaryMenu.tscn" id="3_7w63h"]
 [ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="4_7o182"]
+[ext_resource type="Texture2D" uid="uid://c3tu2wsvqb4u" path="res://Assets/Sprites/BallThemes_Modified.png" id="4_nuhvs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcyqm"]
+atlas = ExtResource("4_nuhvs")
+region = Rect2(755, 1510, 755, 755)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_un0dn"]
 
@@ -77,29 +82,71 @@ _data = {
 script = ExtResource("1_tuba0")
 
 [node name="MainMenu" parent="." instance=ExtResource("2_3kj10")]
+visible = false
 
 [node name="Title" parent="MainMenu/VBoxContainer" index="0"]
 theme_override_font_sizes/font_size = 78
 
-[node name="GoBackButton" parent="MainMenu/VBoxContainer" index="2" node_paths=PackedStringArray("menuToGoBack", "currentMenu")]
-menuToGoBack = NodePath("../../../SelectDifficulty")
-currentMenu = NodePath("../..")
+[node name="GoBackButton" parent="MainMenu/VBoxContainer" index="2" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../../SelectDifficulty")
+current_menu = NodePath("../..")
 
-[node name="GoBackButton2" parent="MainMenu/VBoxContainer" index="4" node_paths=PackedStringArray("menuToGoBack", "currentMenu")]
-menuToGoBack = NodePath("../../../SelectTheme")
-currentMenu = NodePath("../..")
+[node name="GoBackButton2" parent="MainMenu/VBoxContainer" index="4" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../../SelectTheme")
+current_menu = NodePath("../..")
+
+[node name="GoBackButton3" parent="MainMenu/VBoxContainer" index="6" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../../Credits")
+current_menu = NodePath("../..")
 
 [node name="SelectDifficulty" parent="." instance=ExtResource("3_7w63h")]
 visible = false
+modulate = Color(1, 1, 1, 0)
 
-[node name="GoBackButton" parent="SelectDifficulty" index="1" node_paths=PackedStringArray("menuToGoBack")]
-menuToGoBack = NodePath("../../MainMenu")
+[node name="GoBackButton" parent="SelectDifficulty" index="1" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../MainMenu")
+current_menu = NodePath("..")
 
 [node name="SelectTheme" parent="." instance=ExtResource("3_7w63h")]
-visible = false
 
-[node name="GoBackButton" parent="SelectTheme" index="1" node_paths=PackedStringArray("menuToGoBack")]
-menuToGoBack = NodePath("../../MainMenu")
+[node name="GoBackButton" parent="SelectTheme" index="1" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../MainMenu")
+current_menu = NodePath("..")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SelectTheme"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -409.0
+offset_top = -180.0
+offset_right = -74.0
+offset_bottom = -109.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="SelectTheme/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_mcyqm")
+expand_mode = 2
+flip_v = true
+
+[node name="Label" type="Label" parent="SelectTheme/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Total coins: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="SelectTheme/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "555
+"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Credits" parent="." instance=ExtResource("3_7w63h")]
 visible = false
@@ -108,8 +155,9 @@ visible = false
 text = "CREDITS
 "
 
-[node name="GoBackButton" parent="Credits" index="1" node_paths=PackedStringArray("menuToGoBack")]
-menuToGoBack = NodePath("../../MainMenu")
+[node name="GoBackButton" parent="Credits" index="1" node_paths=PackedStringArray("target_menu", "current_menu")]
+target_menu = NodePath("../../MainMenu")
+current_menu = NodePath("..")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Credits"]
 layout_mode = 1

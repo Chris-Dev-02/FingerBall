@@ -27,10 +27,6 @@ position = Vector2(360, 50)
 rotation = 1.5708
 
 [node name="CoinController" parent="Node2D" instance=ExtResource("5_wuk63")]
-leftMarginX = 10
-rightMarginX = 710
-leftMarginY = 120
-rightMarginY = 1260
 
 [node name="FrameField" parent="Node2D" instance=ExtResource("6_mpg2f")]
 position = Vector2(360, 640)

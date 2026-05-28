@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/UI/unlock_panel.gd" id="1_tps2o"]
 [ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="2_84cw2"]
-[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="3_s0knb"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://theme_2.tres" id="3_s0knb"]
 
 [node name="UnlockPanel" type="Control"]
 layout_mode = 3
@@ -140,7 +140,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="UnlockErrorPanel"]
-visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

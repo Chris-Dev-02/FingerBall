@@ -27,108 +27,109 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
 theme_name = "Basic theme"
+value = 5
 
 [node name="PanelContainer3" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 1
+local_theme = 1
 theme_name = "Ping pong"
-value = 2
+value = 10
 
 [node name="PanelContainer" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 2
+local_theme = 2
 theme_name = "Football"
-value = 4
+value = 20
 
 [node name="PanelContainer2" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 3
+local_theme = 3
 theme_name = "Tennis"
-value = 6
+value = 40
 
 [node name="PanelContainer4" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 4
+local_theme = 4
 theme_name = "Bowling"
-value = 8
+value = 80
 
 [node name="PanelContainer5" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 5
+local_theme = 5
 theme_name = "Pool"
 value = 10
 
 [node name="PanelContainer6" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 6
+local_theme = 6
 theme_name = "Baseball"
 value = 12
 
 [node name="PanelContainer7" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 7
-theme_name = "BAsketball"
+local_theme = 7
+theme_name = "Basketball"
 value = 14
 
 [node name="PanelContainer8" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 8
+local_theme = 8
 theme_name = "Pickleball"
 value = 16
 
 [node name="PanelContainer9" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 9
+local_theme = 9
 theme_name = "Voleiball"
 value = 18
 
 [node name="PanelContainer10" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 10
+local_theme = 10
 theme_name = "American football"
 value = 20
 
 [node name="PanelContainer11" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 11
+local_theme = 11
 theme_name = "Rugby"
 value = 22
 
 [node name="PanelContainer12" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 12
+local_theme = 12
 theme_name = "Marble"
 value = 24
 
 [node name="PanelContainer13" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 13
+local_theme = 13
 theme_name = "Hockey"
 value = 26
 
 [node name="PanelContainer14" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 14
+local_theme = 14
 theme_name = "Ballons"
 value = 28
 
 [node name="PanelContainer15" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-localTheme = 15
+local_theme = 15
 theme_name = "BeachBall"
 value = 30

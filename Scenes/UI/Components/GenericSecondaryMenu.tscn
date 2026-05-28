@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="1_6wntf"]
 [ext_resource type="PackedScene" uid="uid://dpkmw1v4hohsh" path="res://Scenes/UI/Components/GoBackToAnotherMenuButton.tscn" id="1_o20c8"]
-[ext_resource type="Theme" uid="uid://mvtmkhnr4mfy" path="res://default_3.tres" id="3_t1faq"]
+[ext_resource type="Theme" uid="uid://mvtmkhnr4mfy" path="res://theme_3.tres" id="3_t1faq"]
 
 [node name="GenericSecondaryMenu" type="Control"]
 layout_mode = 3
@@ -28,7 +28,7 @@ text = "Select difficulty"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GoBackButton" parent="." node_paths=PackedStringArray("currentMenu") instance=ExtResource("1_o20c8")]
+[node name="GoBackButton" parent="." instance=ExtResource("1_o20c8")]
 layout_mode = 1
 offset_left = 70.0
 offset_top = -187.0
@@ -37,4 +37,3 @@ offset_bottom = -107.0
 theme = ExtResource("3_t1faq")
 theme_override_fonts/font = ExtResource("1_6wntf")
 text = ""
-currentMenu = NodePath("..")

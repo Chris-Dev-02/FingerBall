@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://nq5s7iio8nt5" path="res://Scenes/UI/Components/StatsPanel.tscn" id="2_y703c"]
 [ext_resource type="Script" path="res://Scripts/UI/StatsContainer.gd" id="3_crgo5"]
 [ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="4_a7ftc"]
-[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="5_xk1cq"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://theme_2.tres" id="5_xk1cq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fxuhm"]
 

@@ -2,17 +2,13 @@
 
 [ext_resource type="Script" path="res://Scripts/UI/ThemeSelector.gd" id="1_a6vru"]
 [ext_resource type="Texture2D" uid="uid://x0jn1x15syh7" path="res://Assets/Sprites/UIFingerBall.png" id="2_gifi7"]
-[ext_resource type="Theme" uid="uid://mvtmkhnr4mfy" path="res://default_3.tres" id="3_o8kik"]
+[ext_resource type="Theme" uid="uid://mvtmkhnr4mfy" path="res://theme_3.tres" id="3_o8kik"]
 [ext_resource type="Texture2D" uid="uid://b3ojdoylxijan" path="res://Assets/Sprites/BallThemes_4.png" id="4_jkrb0"]
 [ext_resource type="Script" path="res://Scripts/UI/ThemeTextureManager.gd" id="4_khngj"]
 [ext_resource type="FontFile" uid="uid://deqgf4v6l40jb" path="res://Assets/Fonts/ArchivoBlack-Regular.ttf" id="5_rg47w"]
 [ext_resource type="Theme" uid="uid://decrswrpwiff2" path="res://Assets/Props/XXLargeButtonTheme.tres" id="6_56mgg"]
-[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://default_2.tres" id="8_ghixd"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://theme_2.tres" id="8_ghixd"]
 [ext_resource type="Texture2D" uid="uid://c3tu2wsvqb4u" path="res://Assets/Sprites/BallThemes_Modified.png" id="9_5arko"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jtu1h"]
-atlas = ExtResource("2_gifi7")
-region = Rect2(4500, 0, 3000, 750)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vugo7"]
 atlas = ExtResource("9_5arko")
@@ -28,6 +24,10 @@ region = Rect2(0, 0, 755, 755)
 atlas = ExtResource("9_5arko")
 region = Rect2(773, 1523, 704, 704)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtu1h"]
+atlas = ExtResource("2_gifi7")
+region = Rect2(4500, 0, 3000, 750)
+
 [node name="ThemeSelector" type="Control" groups=["ThemeSelectors"]]
 clip_contents = true
 layout_mode = 3
@@ -35,17 +35,6 @@ anchors_preset = 0
 offset_right = 600.0
 offset_bottom = 130.0
 script = ExtResource("1_a6vru")
-
-[node name="BackgroundTexture" type="TextureRect" parent="."]
-visible = false
-modulate = Color(0, 0, 0, 0.172549)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("AtlasTexture_jtu1h")
 
 [node name="Panel" type="Panel" parent="."]
 visible = false
@@ -179,8 +168,18 @@ size_flags_horizontal = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 9
 theme_override_fonts/font = ExtResource("5_rg47w")
-text = "Price: $0000"
+text = "Price: "
 horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="LabelPrice" type="Label" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("5_rg47w")
+text = "$0000
+"
 vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="MainButton/HBoxContainer/VBoxContainer/HBoxContainer"]
@@ -198,6 +197,21 @@ theme_override_styles/separator = SubResource("StyleBoxTexture_cmaum")
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/separator = SubResource("StyleBoxTexture_m151h")
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 0.172549)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1200.0
+offset_top = -310.0
+offset_right = 1200.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_jtu1h")
 
 [connection signal="pressed" from="MainButton" to="." method="_on_main_button_pressed"]
 [connection signal="pressed" from="MainButton/HBoxContainer/VBoxContainer/Control/UnlockButton" to="." method="_on_unlock_button_pressed"]
