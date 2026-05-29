@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://h5i3a4cjaxgx"]
+[gd_scene load_steps=3 format=3 uid="uid://h5i3a4cjaxgx"]
 
 [ext_resource type="PackedScene" uid="uid://l57dwbgxpqte" path="res://Scenes/UI/Components/SelectDifficultyButton.tscn" id="1_00xkb"]
+[ext_resource type="Theme" uid="uid://bn46ik6tgpnei" path="res://theme_2.tres" id="2_a5yig"]
 
 [node name="VBoxContainer" type="VBoxContainer"]
 anchors_preset = 8
@@ -22,13 +23,15 @@ size_flags_vertical = 3
 [node name="Button" parent="HBoxContainer" instance=ExtResource("1_00xkb")]
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("2_a5yig")
 text = "Easy I"
 
 [node name="Button2" parent="HBoxContainer" instance=ExtResource("1_00xkb")]
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("2_a5yig")
 text = "Easy II"
-localDifficulty = 1
+difficulty_value = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -38,16 +41,18 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("2_a5yig")
 text = "Medium I
 "
-localDifficulty = 2
+difficulty_value = 2
 
 [node name="Button4" parent="HBoxContainer2" instance=ExtResource("1_00xkb")]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 3
+theme = ExtResource("2_a5yig")
 text = "Medium II"
-localDifficulty = 3
+difficulty_value = 3
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -57,5 +62,6 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 6
+theme = ExtResource("2_a5yig")
 text = "Hard I"
-localDifficulty = 4
+difficulty_value = 4

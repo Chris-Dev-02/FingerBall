@@ -120,7 +120,7 @@ func _on_button_accept_unlock_pressed() -> void:
 
 func _on_button_close_pressed() -> void:
 	#ManagerController.sound_manager.play_click()
-
+	
 	hide_panel()
-
+	
 	reset_cost_label_placeholder()

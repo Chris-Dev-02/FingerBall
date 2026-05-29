@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://btvplioe5hkwd"]
+[gd_scene load_steps=8 format=3 uid="uid://btvplioe5hkwd"]
 
 [ext_resource type="PackedScene" uid="uid://cd0xmjbjr4x6k" path="res://Scenes/UI/HUD/OnMainMenuHUD.tscn" id="1_tj24v"]
 [ext_resource type="PackedScene" uid="uid://h5i3a4cjaxgx" path="res://Scenes/UI/Components/SelectDifficultyPanel(PC).tscn" id="2_4vc12"]
-[ext_resource type="PackedScene" uid="uid://bjal83brpmp3l" path="res://Scenes/UI/Components/SelectThemePanel(PC).tscn" id="3_qabp5"]
+[ext_resource type="PackedScene" uid="uid://conp6kbkssjb4" path="res://Scenes/UI/Components/SelectThemePanel(PC).tscn" id="3_qabp5"]
+[ext_resource type="PackedScene" uid="uid://wdb7hm6qxenc" path="res://Scenes/UI/Components/unlock_panel.tscn" id="4_16rwl"]
 [ext_resource type="Texture2D" uid="uid://dffnrmhragwe6" path="res://Assets/Sprites/FieldTheme___.png" id="4_o6akq"]
 [ext_resource type="Script" path="res://Scripts/Prefabs/ThemeSpriteSelector.gd" id="5_n1ma5"]
 [ext_resource type="PackedScene" uid="uid://bkbi6718nhdur" path="res://Scenes/Prefabs/Walls/WallContainer.tscn" id="6_gylyj"]
@@ -11,8 +12,32 @@
 
 [node name="OnMainMenuHUD" parent="." instance=ExtResource("1_tj24v")]
 
+[node name="MainMenu" parent="OnMainMenuHUD" index="0"]
+visible = true
+
+[node name="SelectDifficulty" parent="OnMainMenuHUD" index="1"]
+modulate = Color(1, 1, 1, 1)
+
 [node name="VBoxContainer" parent="OnMainMenuHUD/SelectDifficulty" index="1" instance=ExtResource("2_4vc12")]
 layout_mode = 1
+
+[node name="Button" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer/HBoxContainer" index="0" node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("../../../../AnimationPlayer")
+
+[node name="Button2" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer/HBoxContainer" index="1" node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("../../../../AnimationPlayer")
+
+[node name="Button3" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer/HBoxContainer2" index="0" node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("../../../../AnimationPlayer")
+
+[node name="Button4" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer/HBoxContainer2" index="1" node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("../../../../AnimationPlayer")
+
+[node name="Button5" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer/HBoxContainer3" index="0" node_paths=PackedStringArray("animation_player")]
+animation_player = NodePath("../../../../AnimationPlayer")
+
+[node name="SelectTheme" parent="OnMainMenuHUD" index="2"]
+visible = false
 
 [node name="ScrollContainer" parent="OnMainMenuHUD/SelectTheme" index="1" instance=ExtResource("3_qabp5")]
 layout_mode = 1
@@ -20,6 +45,59 @@ offset_left = -506.0
 offset_top = -190.0
 offset_right = 506.0
 offset_bottom = 190.0
+
+[node name="PanelContainer3" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer" index="0" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer4" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer" index="1" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer5" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer" index="2" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer6" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer" index="3" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer7" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer" index="4" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer3" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="0" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer4" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="1" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer5" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="2" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer6" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="3" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer7" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="4" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer8" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer2" index="5" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer3" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer3" index="0" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer4" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer3" index="1" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer5" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer3" index="2" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer6" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer3" index="3" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="PanelContainer7" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/HBoxContainer/VBoxContainer3" index="4" node_paths=PackedStringArray("unlock_panel")]
+unlock_panel = NodePath("../../../../UnlockPanel")
+
+[node name="UnlockPanel" parent="OnMainMenuHUD/SelectTheme" index="4" node_paths=PackedStringArray("hud") instance=ExtResource("4_16rwl")]
+visible = false
+layout_mode = 1
+hud = NodePath("../..")
 
 [node name="Node2D" type="Node2D" parent="."]
 
@@ -49,4 +127,5 @@ vframes = 2
 [editable path="OnMainMenuHUD/SelectDifficulty"]
 [editable path="OnMainMenuHUD/SelectDifficulty/VBoxContainer"]
 [editable path="OnMainMenuHUD/SelectTheme"]
+[editable path="OnMainMenuHUD/SelectTheme/ScrollContainer"]
 [editable path="OnMainMenuHUD/Credits"]

@@ -1,6 +1,22 @@
-[gd_scene load_steps=3 format=3 uid="uid://crnthgmdprtbm"]
+[gd_scene load_steps=19 format=3 uid="uid://crnthgmdprtbm"]
 
 [ext_resource type="PackedScene" uid="uid://cnxvq0qig1t44" path="res://Scenes/UI/Components/ThemeSelectorButton.tscn" id="1_tp015"]
+[ext_resource type="Resource" uid="uid://ckmb3r7t140u7" path="res://Assets/Resources/none_theme_resource.tres" id="2_y1rfc"]
+[ext_resource type="Resource" uid="uid://b3q42b5c6hfci" path="res://Assets/Resources/marble_them_resource.tres" id="3_fppma"]
+[ext_resource type="Resource" uid="uid://kslxsribladw" path="res://Assets/Resources/tennis_theme_resource.tres" id="4_xi034"]
+[ext_resource type="Resource" uid="uid://bjqcr0xbrt2rt" path="res://Assets/Resources/pingpong_theme_resource.tres" id="5_iny1v"]
+[ext_resource type="Resource" uid="uid://jsesrmfemtj2" path="res://Assets/Resources/pickleball_theme_resource.tres" id="6_18exk"]
+[ext_resource type="Resource" uid="uid://cbwft10qgmdhb" path="res://Assets/Resources/voleyball_theme_resource.tres" id="7_lantx"]
+[ext_resource type="Resource" uid="uid://dsn6y6atoield" path="res://Assets/Resources/baseball_theme_resource.tres" id="8_xas5c"]
+[ext_resource type="Resource" uid="uid://bcm5fnlses2lc" path="res://Assets/Resources/basketball_theme_resource.tres" id="9_yf764"]
+[ext_resource type="Resource" uid="uid://c8njuo38637yp" path="res://Assets/Resources/hockey_theme_resource.tres" id="10_dftlq"]
+[ext_resource type="Resource" uid="uid://d0bqdu7c5apot" path="res://Assets/Resources/rugbyball_theme_resource.tres" id="11_bijyk"]
+[ext_resource type="Resource" uid="uid://c71s3khtk1aat" path="res://Assets/Resources/american_football_theme_resource.tres" id="12_m2sjj"]
+[ext_resource type="Resource" uid="uid://cmnp3avbw8qgt" path="res://Assets/Resources/bowling_theme_resource.tres" id="13_jjmk1"]
+[ext_resource type="Resource" uid="uid://cvn8ray1f0ngs" path="res://Assets/Resources/poolball_theme_resource.tres" id="14_b34gk"]
+[ext_resource type="Resource" uid="uid://bkxhtb6ml3iqs" path="res://Assets/Resources/ballon_theme_resource.tres" id="15_ov8ig"]
+[ext_resource type="Resource" uid="uid://byotod8c30b4g" path="res://Assets/Resources/beachball_theme_resource.tres" id="16_vphkc"]
+[ext_resource type="Resource" uid="uid://lr41xt1wqv4e" path="res://Assets/Resources/football_theme_resource.tres" id="17_kmc3g"]
 
 [sub_resource type="Theme" id="Theme_nbiff"]
 
@@ -26,110 +42,79 @@ size_flags_vertical = 4
 [node name="PanelContainer16" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-theme_name = "Basic theme"
-value = 5
+theme_data = ExtResource("2_y1rfc")
 
 [node name="PanelContainer3" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 1
-theme_name = "Ping pong"
-value = 10
+theme_data = ExtResource("3_fppma")
 
 [node name="PanelContainer" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 2
-theme_name = "Football"
-value = 20
+theme_data = ExtResource("4_xi034")
 
 [node name="PanelContainer2" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 3
-theme_name = "Tennis"
-value = 40
+theme_data = ExtResource("5_iny1v")
 
 [node name="PanelContainer4" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 4
-theme_name = "Bowling"
-value = 80
+theme_data = ExtResource("6_18exk")
 
 [node name="PanelContainer5" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 5
-theme_name = "Pool"
-value = 10
+theme_data = ExtResource("7_lantx")
 
 [node name="PanelContainer6" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 6
-theme_name = "Baseball"
-value = 12
+theme_data = ExtResource("8_xas5c")
 
 [node name="PanelContainer7" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 7
-theme_name = "Basketball"
-value = 14
+theme_data = ExtResource("9_yf764")
 
 [node name="PanelContainer8" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 8
-theme_name = "Pickleball"
-value = 16
+theme_data = ExtResource("10_dftlq")
 
 [node name="PanelContainer9" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 9
-theme_name = "Voleiball"
-value = 18
+theme_data = ExtResource("11_bijyk")
 
 [node name="PanelContainer10" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 10
-theme_name = "American football"
-value = 20
+theme_data = ExtResource("12_m2sjj")
 
 [node name="PanelContainer11" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 11
-theme_name = "Rugby"
-value = 22
+theme_data = ExtResource("13_jjmk1")
 
 [node name="PanelContainer12" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 12
-theme_name = "Marble"
-value = 24
+theme_data = ExtResource("14_b34gk")
 
 [node name="PanelContainer13" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 13
-theme_name = "Hockey"
-value = 26
+theme_data = ExtResource("15_ov8ig")
 
 [node name="PanelContainer14" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 14
-theme_name = "Ballons"
-value = 28
+theme_data = ExtResource("16_vphkc")
 
 [node name="PanelContainer15" parent="VBoxContainer" instance=ExtResource("1_tp015")]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
-local_theme = 15
-theme_name = "BeachBall"
-value = 30
+theme_data = ExtResource("17_kmc3g")

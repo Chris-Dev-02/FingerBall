@@ -36,15 +36,19 @@ offset_bottom = 218.0
 animation_player = NodePath("../../../AnimationPlayer")
 
 [node name="Button2" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer" index="2" node_paths=PackedStringArray("animation_player")]
+difficulty_value = 1
 animation_player = NodePath("../../../AnimationPlayer")
 
 [node name="Button3" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer" index="4" node_paths=PackedStringArray("animation_player")]
+difficulty_value = 2
 animation_player = NodePath("../../../AnimationPlayer")
 
 [node name="Button4" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer" index="6" node_paths=PackedStringArray("animation_player")]
+difficulty_value = 3
 animation_player = NodePath("../../../AnimationPlayer")
 
 [node name="Button5" parent="OnMainMenuHUD/SelectDifficulty/VBoxContainer" index="8" node_paths=PackedStringArray("animation_player")]
+difficulty_value = 4
 animation_player = NodePath("../../../AnimationPlayer")
 
 [node name="SelectTheme" parent="OnMainMenuHUD" index="2"]
@@ -63,23 +67,18 @@ offset_bottom = 350.0
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer3" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="1" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 12
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="2" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 3
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer2" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="3" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 1
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer4" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="4" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 8
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer5" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="5" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 9
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer6" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="6" node_paths=PackedStringArray("unlock_panel")]
@@ -89,58 +88,33 @@ unlock_panel = NodePath("../../../UnlockPanel")
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer8" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="8" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 13
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer9" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="9" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 11
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer10" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="10" node_paths=PackedStringArray("unlock_panel")]
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer11" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="11" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 4
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer12" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="12" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 5
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer13" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="13" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 14
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer14" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="14" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 15
 unlock_panel = NodePath("../../../UnlockPanel")
 
 [node name="PanelContainer15" parent="OnMainMenuHUD/SelectTheme/ScrollContainer/VBoxContainer" index="15" node_paths=PackedStringArray("unlock_panel")]
-local_theme = 2
 unlock_panel = NodePath("../../../UnlockPanel")
 
-[node name="UnlockPanel" parent="OnMainMenuHUD/SelectTheme" index="3" node_paths=PackedStringArray("hud") instance=ExtResource("4_gnsnq")]
+[node name="UnlockPanel" parent="OnMainMenuHUD/SelectTheme" index="4" node_paths=PackedStringArray("hud") instance=ExtResource("4_gnsnq")]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_bottom = 0.0
 hud = NodePath("../..")
-
-[node name="Label" parent="OnMainMenuHUD/SelectTheme/UnlockPanel/MainUnlockPanel" index="0"]
-offset_top = -100.0
-offset_bottom = -24.0
-
-[node name="Label" parent="OnMainMenuHUD/SelectTheme/UnlockPanel/UnlockErrorPanel" index="0"]
-offset_top = -100.0
-offset_bottom = -24.0
-
-[node name="Label" parent="OnMainMenuHUD/SelectTheme/UnlockPanel/UnlockSuccessfulPanel" index="0"]
-offset_top = -100.0
-offset_bottom = -24.0
 
 [node name="HSeparator" parent="OnMainMenuHUD/Credits/VBoxContainer" index="0"]
 theme_override_styles/separator = SubResource("StyleBoxTexture_g3rhc")

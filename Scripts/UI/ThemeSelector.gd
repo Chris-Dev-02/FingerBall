@@ -4,9 +4,10 @@ extends Control
 #===================================================================================================
 # Export
 #===================================================================================================
-@export var local_theme: ManagerController.Themes = ManagerController.Themes.NONE
-@export var theme_name: String
-@export var value: int = 0
+#@export var local_theme: ManagerController.Themes = ManagerController.Themes.NONE
+#@export var theme_name: String
+#@export var value: int = 0
+@export var theme_data: ThemeData
 
 ## Panel that handles the unlock UI
 @export var unlock_panel: Control
@@ -31,25 +32,26 @@ var unlocked: bool = true
 # Lifecycle
 #===================================================================================================
 func _ready() -> void:
+	theme_texture.apply_theme(theme_data.theme)
+	
+	title.text = theme_data.display_name
+	label_price.text = str(theme_data.unlock_price)
 	
 	check_if_theme_is_unlocked()
-
+	
 	if unlocked:
 		unlock_theme()
-
-		if ManagerController.selected_theme == local_theme:
+	
+		if ManagerController.selected_theme == theme_data.theme:
 			select_theme()
 		else:
 			unselect_theme()
 	else:
 		lock_theme()
-
+	
 	if unlock_panel:
 		unlock_panel.unlocked.connect(_on_theme_unlocked)
 
-	theme_texture.apply_theme(local_theme)
-	title.text = theme_name
-	label_price.text = str(value)
 
 #===================================================================================================
 # Signals
@@ -74,7 +76,7 @@ func _on_main_button_pressed() -> void:
 func _on_theme_unlocked(theme: ManagerController.Themes) -> void:
 	print("Signal callback")
 
-	if theme == local_theme:
+	if theme == theme_data.theme:
 		unlocked = true
 		unlock_theme()
 		select_theme_and_unselect_others()
@@ -103,7 +105,7 @@ func select_theme() -> void:
 	if unlocked:
 		print("4")
 
-		ManagerController.change_theme(local_theme)
+		ManagerController.change_theme(theme_data.theme)
 
 		selected = true
 		#background.modulate = Color(1, 1, 1, 0.44)
@@ -141,12 +143,12 @@ func check_if_theme_can_be_unlocked() -> void:
 
 
 func show_unlock_panel() -> void:
-	unlock_panel.set_unlock_data(self, local_theme, value)
+	unlock_panel.set_unlock_data(self, theme_data.theme, theme_data.unlock_price)
 	unlock_panel.visible = true
 
 
 func check_if_theme_is_unlocked() -> void:
-	var index_found: int = ManagerController.game_data.themes_unlocked.find(local_theme)
+	var index_found: int = ManagerController.game_data.themes_unlocked.find(theme_data.theme)
 
 	if index_found == -1:
 		unlocked = false
