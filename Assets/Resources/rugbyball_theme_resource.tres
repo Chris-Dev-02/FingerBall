@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://d0bqdu7c5apot"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_kresl"]
+
+[resource]
+script = ExtResource("1_kresl")
+theme = 11
+display_name = "Rugby theme"
+unlock_price = 512

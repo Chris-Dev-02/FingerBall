@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://cbwft10qgmdhb"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_h7ufx"]
+
+[resource]
+script = ExtResource("1_h7ufx")
+theme = 9
+display_name = "Voley ball theme"
+unlock_price = 32

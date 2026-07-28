@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://b3q42b5c6hfci"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_tay0e"]
+
+[resource]
+script = ExtResource("1_tay0e")
+theme = 12
+display_name = "Marble theme"
+unlock_price = 2

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://byotod8c30b4g"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_22yyy"]
+
+[resource]
+script = ExtResource("1_22yyy")
+theme = 15
+display_name = "Beach ball theme"
+unlock_price = 16384
