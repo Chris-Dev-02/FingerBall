@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://kslxsribladw"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_doogp"]
+
+[resource]
+script = ExtResource("1_doogp")
+theme = 3
+display_name = "Tennis theme"
+unlock_price = 4

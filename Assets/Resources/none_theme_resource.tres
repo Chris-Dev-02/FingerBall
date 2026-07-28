@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://ckmb3r7t140u7"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_1jg6s"]
+
+[resource]
+script = ExtResource("1_1jg6s")
+theme = 0
+display_name = "Basic theme"
+unlock_price = 1

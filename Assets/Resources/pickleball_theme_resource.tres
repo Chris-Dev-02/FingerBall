@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://jsesrmfemtj2"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_45tlo"]
+
+[resource]
+script = ExtResource("1_45tlo")
+theme = 8
+display_name = "Pickle ball theme"
+unlock_price = 16

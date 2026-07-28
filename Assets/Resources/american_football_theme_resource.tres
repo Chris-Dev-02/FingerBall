@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ThemeData" load_steps=2 format=3 uid="uid://c71s3khtk1aat"]
+
+[ext_resource type="Script" path="res://Scripts/Utilities/ThemeData.gd" id="1_ofbcm"]
+
+[resource]
+script = ExtResource("1_ofbcm")
+theme = 10
+display_name = "American football thene"
+unlock_price = 1024
